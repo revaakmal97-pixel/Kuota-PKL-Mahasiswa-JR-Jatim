@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuota Magang Jasa Raharja – Kanwil Jawa Timur dan Cabang Surabaya</title>
+<meta name="description" content="Cek ketersediaan kuota magang Jasa Raharja per bulan untuk Kanwil Jawa Timur dan Cabang Surabaya.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C2347'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%237CC0FF'/%3E%3Ccircle cx='22' cy='16' r='4' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F9; --surface:#FFFFFF; --ink:#0F2038; --muted:#55657C; --line:#D8E0EA;
+  --brand:#0B5BBF; --free:#0B5BBF; --taken:#CBD5E3;
+  --ok:#0A7A5A; --ok-bg:#E3F4EE; --full:#B3261E; --full-bg:#FBE9E7; --idle:#55657C; --idle-bg:#EAEFF5;
+  --tag:#F5B301; --tag-ink:#3A2900;
+  --hero:#0C2347; --hero-ink:#FFFFFF; --hero-muted:#B8C7DE; --hero-free:#7CC0FF; --hero-taken:rgba(255,255,255,.22);
+  --focus:#0B5BBF;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0A1120; --surface:#131D31; --ink:#E8EEF7; --muted:#9AAAC1; --line:#26344D;
+    --brand:#5AA2F0; --free:#5AA2F0; --taken:#2E3C57;
+    --ok:#3DD6A3; --ok-bg:#12372D; --full:#FF8F85; --full-bg:#3B1B1A; --idle:#9AAAC1; --idle-bg:#1C2940;
+    --tag:#F5B301; --tag-ink:#2B1F00;
+    --hero:#0E1B35; --focus:#7CC0FF;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+
+/* Hero */
+.hero{background:var(--hero);color:var(--hero-ink);padding:44px 0 40px}
+.org{margin:0 0 10px;font-weight:600;color:var(--hero-muted);font-size:15px}
+h1{margin:0;font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.025em}
+.lead{max-width:56ch;margin:16px 0 0;color:var(--hero-muted);font-size:17px}
+.lead b{color:var(--hero-ink)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px 22px}
+.pname{margin:0;font-weight:700;font-size:16px}
+.pbig{margin:10px 0 0;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
+.pbig small{font-size:18px;font-weight:600;letter-spacing:0;color:var(--hero-muted);margin-left:6px}
+.pwhen{margin:6px 0 14px;color:var(--hero-muted);font-size:15px}
+.panel .dots{gap:8px}
+.panel .dot{width:18px;height:18px}
+.panel .dot.free{background:var(--hero-free)}
+.panel .dot.taken{background:var(--hero-taken)}
+.updated{margin:22px 0 0;color:var(--hero-muted);font-size:14px}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin:34px 0 18px}
+.controls h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:inherit;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.tab[aria-pressed="true"]{color:#08162B}}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 18px;color:var(--muted);font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+
+/* Month grid */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 8px}
+.card.now{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.card.past{opacity:.62}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.chead h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tag);color:var(--tag-ink)}
+.tag.quiet{background:var(--idle-bg);color:var(--idle)}
+.unit{padding:12px 0;border-top:1px solid var(--line)}
+.unit:first-of-type{border-top:0}
+.uname{font-weight:600;font-size:14px;margin-bottom:8px}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.dot.free{background:var(--free)}
+.dot.taken{background:var(--taken)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px}
+.left{color:var(--muted)}
+.badge{font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.full{background:var(--full-bg);color:var(--full)}
+.badge.idle{background:var(--idle-bg);color:var(--idle)}
+.note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+
+/* Info */
+.info{margin:48px 0 0}
+.info h2{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.info>p{margin:0 0 18px;color:var(--muted);max-width:60ch}
+dl.steps{margin:0;display:grid;grid-template-columns:minmax(120px,200px) 1fr;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+dl.steps dt,dl.steps dd{margin:0;padding:14px 18px;border-top:1px solid var(--line)}
+dl.steps dt:first-of-type,dl.steps dd:first-of-type{border-top:0}
+dl.steps dt{font-weight:700}
+dl.steps dd{color:var(--ink)}
+dl.steps a{color:var(--brand);font-weight:600}
+@media (max-width:560px){
+  dl.steps{grid-template-columns:1fr}
+  dl.steps dt{padding-bottom:2px;border-top:1px solid var(--line)}
+  dl.steps dt:first-of-type{border-top:0}
+  dl.steps dd{border-top:0;padding-top:0}
+}
+
+.alert{margin:20px 0 0;padding:12px 16px;border-radius:12px;background:var(--idle-bg);color:var(--ink);font-size:14px}
+footer{margin:48px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer p{margin:0;max-width:70ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Satu momen animasi: kursi di bagian atas terisi berurutan saat halaman dibuka */
+@media (prefers-reduced-motion:no-preference){
+  .panel .dot{animation:pop .45s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:calc(var(--i) * 70ms + 150ms)}
+  @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="org" id="org">Program Magang Jasa Raharja</p>
+    <h1>Kuota magang <span id="year">2027</span></h1>
+    <p class="lead">Lihat bulan dan unit yang masih punya kursi magang. Setiap unit menerima maksimal <b id="maxq">6</b> peserta per bulan.</p>
+    <div class="panels" id="panels" aria-live="polite"></div>
+    <p class="updated" id="updated"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <h2>Kuota tiap bulan</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Pilih unit"></div>
+  </div>
+  <p class="legend" aria-hidden="true">
+    <span><i class="dot free"></i>Kursi tersedia</span>
+    <span><i class="dot taken"></i>Kursi terisi</span>
+  </p>
+  <div id="alert"></div>
+  <ol class="grid" id="grid"></ol>
+  <noscript><p class="alert">Halaman ini membutuhkan JavaScript untuk menampilkan kuota.</p></noscript>
+
+  <section class="info" id="info">
+    <h2>Cara mendaftar</h2>
+    <p id="infoIntro">Baca syarat dan alur berikut sebelum mendaftar.</p>
+    <dl class="steps" id="steps"></dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="disclaimer"></p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   PENGATURAN – ubah bagian ini saja. Sisanya tidak perlu disentuh.
+   ===================================================================== */
+const CONFIG = {
+  // (Opsional) Link CSV dari Google Sheets agar kuota ter-update otomatis.
+  // Cara: Google Sheets > File > Bagikan > Publikasikan ke web > pilih sheet
+  // "Kuota Magang" > format "Nilai yang dipisahkan koma (.csv)" > Publikasikan > salin link.
+  // Kosongkan ("") jika ingin memakai data manual di bawah.
+  SHEET_CSV_URL: "",
+
+  // Data manual (dipakai jika SHEET_CSV_URL kosong atau gagal dimuat)
+  TAHUN: 2027,
+  DIPERBARUI: "9 Desember 2026",
+  KUOTA_PER_BULAN: 6,
+  // Jumlah kursi yang sudah terisi per bulan (Januari sampai Desember)
+  UNIT: [
+    { nama: "Kanwil Jawa Timur", terisi: [2,0,0,0,0,0,0,0,0,0,0,0] },
+    { nama: "Cabang Surabaya",   terisi: [6,0,0,0,0,0,0,0,0,0,0,0] }
+  ],
+  JURUSAN: "Semua jurusan",
+
+  // Bagian "Cara mendaftar". Ganti teks dalam [ ... ] dengan informasi resmi.
+  INFO: [
+    { judul: "Syarat",         isi: "[Contoh: mahasiswa aktif semester 5 ke atas, IPK minimal 3,00]" },
+    { judul: "Dokumen",        isi: "[Contoh: CV, transkrip nilai, surat pengantar kampus]" },
+    { judul: "Durasi magang",  isi: "[Contoh: 3 sampai 6 bulan]" },
+    { judul: "Alur pendaftaran", isi: "[Jelaskan cara mendaftar di Kanwil Jawa Timur dan Cabang Surabaya]" },
+    { judul: "Kontak resmi",   isi: "[Isi email atau nomor WhatsApp resmi]", link: "" }  // link contoh: "mailto:hc@contoh.co.id"
+  ],
+
+  CATATAN: "Kuota bersifat informatif dan dapat berubah sewaktu-waktu. Keputusan akhir mengikuti kebijakan perusahaan. Hubungi kontak resmi untuk memastikan."
+};
+/* ===================================================================== */
+
+const MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const $ = id => document.getElementById(id);
+
+function el(tag, props = {}, ...kids){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(props)){
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => { if (c != null) n.append(c.nodeType ? c : document.createTextNode(c)); });
+  return n;
+}
+
+/* ---------- Data ---------- */
+function manualData(){
+  const rows = [];
+  CONFIG.UNIT.forEach(u => {
+    MONTHS.forEach((m, i) => rows.push({
+      bulan: i, unit: u.nama, kuota: CONFIG.KUOTA_PER_BULAN,
+      terisi: Number(u.terisi[i]) || 0, jurusan: CONFIG.JURUSAN, ket: ""
+    }));
+  });
+  return { tahun: CONFIG.TAHUN, diperbarui: CONFIG.DIPERBARUI, units: CONFIG.UNIT.map(u => u.nama), rows };
+}
+
+function parseCSV(text){
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){
+      if (c === '"'){ if (text[i+1] === '"'){ cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ","){ row.push(cur); cur = ""; }
+    else if (c === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+    else if (c !== "\r") cur += c;
+  }
+  if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function fromSheet(csv){
+  const grid = parseCSV(csv);
+  const h = grid.findIndex(r => (r[1] || "").trim().toLowerCase() === "bulan");
+  if (h < 0) throw new Error("Header tabel tidak ditemukan");
+  const after = label => {
+    for (let r = 0; r < h; r++){
+      const c = grid[r].findIndex(x => (x || "").trim().toLowerCase() === label);
+      if (c >= 0) return (grid[r][c+1] || "").trim();
+    }
+    return "";
+  };
+  const rows = [], units = [];
+  for (let r = h + 1; r < grid.length; r++){
+    const x = grid[r];
+    const bulan = MONTHS.findIndex(m => m.toLowerCase() === (x[1] || "").trim().toLowerCase());
+    const kuota = parseInt(x[3], 10);
+    const unit = (x[2] || "").trim();
+    if (bulan < 0 || !unit || isNaN(kuota)) continue;
+    if (!units.includes(unit)) units.push(unit);
+    rows.push({ bulan, unit, kuota, terisi: parseInt(x[4], 10) || 0, jurusan: (x[7] || "").trim(), ket: (x[8] || "").trim() });
+  }
+  if (!rows.length) throw new Error("Tidak ada data kuota");
+  return { tahun: parseInt(after("tahun"), 10) || CONFIG.TAHUN, diperbarui: after("terakhir diperbarui") || CONFIG.DIPERBARUI, units, rows };
+}
+
+async function loadData(){
+  if (!CONFIG.SHEET_CSV_URL) return { data: manualData(), failed: false };
+  try {
+    const res = await fetch(CONFIG.SHEET_CSV_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return { data: fromSheet(await res.text()), failed: false };
+  } catch (e){
+    console.warn("Gagal memuat Google Sheets:", e);
+    return { data: manualData(), failed: true };
+  }
+}
+
+/* ---------- Tampilan ---------- */
+function statusOf(row){
+  const sisa = Math.max(0, row.kuota - row.terisi);
+  if (row.kuota <= 0) return { key: "idle", label: "Belum dibuka", sisa: 0 };
+  if (sisa === 0) return { key: "full", label: "Penuh", sisa };
+  return { key: "ok", label: "Tersedia", sisa };
+}
+
+function dots(row, st){
+  const wrap = el("div", { class: "dots", role: "img", "aria-label": `${st.sisa} dari ${row.kuota} kursi tersedia` });
+  for (let i = 0; i < row.kuota; i++){
+    const free = i < st.sisa;
+    wrap.append(el("i", { class: "dot " + (free ? "free" : "taken"), style: `--i:${i}` }));
+  }
+  return wrap;
+}
+
+function render(data, failed){
+  const now = new Date();
+  const thisYear = now.getFullYear(), thisMonth = now.getMonth();
+  const startIdx = data.tahun > thisYear ? 0 : data.tahun === thisYear ? thisMonth : 12;
+  const maxQ = Math.max(...data.rows.map(r => r.kuota));
+
+  $("year").textContent = data.tahun;
+  $("maxq").textContent = maxQ;
+  $("updated").textContent = data.diperbarui ? "Data diperbarui " + data.diperbarui : "";
+  $("disclaimer").textContent = CONFIG.CATATAN;
+  $("alert").replaceChildren();
+  if (failed) $("alert").append(el("p", { class: "alert", role: "status", text: "Data terbaru dari Google Sheets tidak dapat dimuat. Yang tampil adalah data cadangan, jadi mungkin belum yang terbaru." }));
+
+  const find = (unit, m) => data.rows.find(r => r.unit === unit && r.bulan === m);
+
+  // Panel ringkas: bulan terdekat yang masih tersedia, per unit
+  $("panels").replaceChildren(...data.units.map(u => {
+    let hit = null;
+    for (let m = startIdx; m < 12 && !hit; m++){
+      const r = find(u, m); if (r && statusOf(r).key === "ok") hit = r;
+    }
+    const p = el("div", { class: "panel" }, el("p", { class: "pname", text: u }));
+    if (hit){
+      const st = statusOf(hit);
+      p.append(
+        el("p", { class: "pbig" }, String(st.sisa), el("small", { text: "kursi" })),
+        el("p", { class: "pwhen", text: `tersisa di bulan ${MONTHS[hit.bulan]}` }),
+        dots(hit, st)
+      );
+    } else {
+      p.append(el("p", { class: "pbig" }, "Penuh"), el("p", { class: "pwhen", text: startIdx >= 12 ? "Periode ini sudah berlalu" : "Belum ada kuota tersedia pada sisa tahun ini" }));
+    }
+    return p;
+  }));
+
+  // Tab unit
+  let filter = "Semua";
+  const tabs = $("tabs");
+  const drawTabs = () => tabs.replaceChildren(...["Semua", ...data.units].map(name =>
+    el("button", { class: "tab", type: "button", "aria-pressed": String(filter === name), onclick: () => { filter = name; drawTabs(); drawGrid(); } }, name === "Semua" ? "Semua unit" : name)
+  ));
+
+  // Kartu bulan
+  const drawGrid = () => {
+    const shown = filter === "Semua" ? data.units : [filter];
+    $("grid").replaceChildren(...MONTHS.map((m, i) => {
+      const isNow = data.tahun === thisYear && i === thisMonth;
+      const isPast = i < startIdx;
+      const card = el("li", { class: "card" + (isNow ? " now" : "") + (isPast ? " past" : "") });
+      card.append(el("div", { class: "chead" },
+        el("h3", { text: m }),
+        isNow ? el("span", { class: "tag", text: "Bulan ini" }) : isPast ? el("span", { class: "tag quiet", text: "Sudah lewat" }) : null
+      ));
+      shown.forEach(u => {
+        const r = find(u, i);
+        const box = el("div", { class: "unit" }, el("div", { class: "uname", text: u }));
+        if (!r){
+          box.append(el("div", { class: "meta" }, el("span", { class: "left", text: "Belum ada data" })));
+        } else {
+          const st = statusOf(r);
+          box.append(
+            dots(r, st),
+            el("div", { class: "meta" },
+              el("span", { class: "left", text: st.key === "idle" ? "Kuota belum dibuka" : `${st.sisa} dari ${r.kuota} kursi tersisa` }),
+              el("span", { class: "badge " + st.key, text: st.label })
+            )
+          );
+          const note = [r.jurusan && r.jurusan.toLowerCase() !== "semua jurusan" ? "Jurusan: " + r.jurusan : "", r.ket].filter(Boolean).join(". ");
+          if (note) box.append(el("p", { class: "note", text: note }));
+        }
+        card.append(box);
+      });
+      return card;
+    }));
+  };
+  drawTabs(); drawGrid();
+}
+
+function renderInfo(){
+  $("steps").replaceChildren(...CONFIG.INFO.flatMap(i => [
+    el("dt", { text: i.judul }),
+    el("dd", {}, i.link ? el("a", { href: i.link, text: i.isi }) : i.isi)
+  ]));
+}
+
+renderInfo();
+loadData().then(({ data, failed }) => render(data, failed));
+</script>
+</body>
+</html>
